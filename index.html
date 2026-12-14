@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarthak Mehrishi | Embedded Systems and Low Power Hardware</title>
+<meta name="description" content="Portfolio of Sarthak Mehrishi, B.Tech Electrical Engineering undergraduate at NIT Agartala working on embedded systems, low power wireless hardware and digital architecture.">
+<meta property="og:title" content="Sarthak Mehrishi | Embedded Systems and Low Power Hardware">
+<meta property="og:description" content="Low power wireless hardware, embedded telemetry rigs and gate level processor design.">
+<meta name="theme-color" content="#F1F3EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 22h10V8l3 14 3-14 3 14h13' fill='none' stroke='%230B6B52' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F1F3EE;--panel:#E8ECE6;--ink:#16212C;--muted:#4F5B66;--rule:#C9D1C9;--accent:#0B6B52;--on-accent:#fff;--copper:#A85A12;--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#0F1713;--panel:#17211C;--ink:#E7EDE8;--muted:#9AA7A0;--rule:#27342D;--accent:#4CCB9F;--on-accent:#0F1713;--copper:#E0955A}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:20}
+.skip:focus{top:1rem}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.1}
+p{margin:0}
+.mono{font-family:var(--mono);font-size:.875em}
+
+/* header */
+.top{border-bottom:1px solid var(--rule);background:var(--paper);z-index:10}
+.top .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between;padding-top:.9rem;padding-bottom:.9rem}
+.status{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--muted)}
+.status::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.top nav a{text-decoration:none;color:var(--muted);font-size:.95rem;padding:.35rem 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current=true]{color:var(--ink);border-bottom-color:var(--accent)}
+@media(min-width:720px){.top{position:sticky;top:0}}
+
+/* hero */
+.hero{padding:clamp(3rem,8vw,6rem) 0 2rem}
+.hero .cols{display:grid;gap:2.5rem;align-items:end}
+@media(min-width:860px){.hero .cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4rem}}
+h1{font-size:clamp(3.25rem,11vw,7rem);font-stretch:118%;font-weight:760;letter-spacing:-.025em;line-height:.92}
+.tag{margin-top:1.5rem;font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:500;line-height:1.3;max-width:28ch}
+.lede{margin-top:1rem;color:var(--muted);max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:.6rem 1.15rem;border:1px solid var(--ink);border-radius:3px;background:none;color:var(--ink);font:500 .95rem var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--panel)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.1)}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.25rem;font-size:.95rem;border-top:1px solid var(--rule);padding-top:1.1rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+
+/* signal trace: the one memorable element */
+.trace{margin-top:3rem}
+.trace svg{display:block;width:100%;height:clamp(110px,16vw,190px);overflow:visible}
+.trace .base{stroke:var(--rule);stroke-width:1}
+.trace .line{fill:none;stroke-width:2.25;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.trace ul{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.9rem 2rem;font-size:.9rem;color:var(--muted)}
+@media(min-width:760px){.trace ul{grid-template-columns:repeat(3,1fr)}}
+.trace li strong{display:block;color:var(--ink);font-weight:600}
+.trace .note{margin-top:1rem;font-size:.85rem;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.trace .line{stroke-dashoffset:1;animation:draw 3.2s .3s cubic-bezier(.4,0,.2,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+
+/* sections */
+section{padding:clamp(3rem,7vw,5rem) 0 0}
+h2{font-size:clamp(1.9rem,4vw,2.75rem);font-stretch:112%;letter-spacing:-.015em;padding-top:1.25rem;border-top:2px solid var(--ink);margin-bottom:.5rem}
+.row{display:grid;gap:.75rem 3rem;padding:2rem 0;border-top:1px solid var(--rule)}
+.row:first-of-type{border-top:0}
+@media(min-width:860px){.row{grid-template-columns:15rem minmax(0,1fr)}}
+.rail{font-size:.95rem;color:var(--muted)}
+.rail dl{margin:0}.rail dt{font-size:.85rem}.rail dd{margin:0 0 .8rem;color:var(--ink);font-weight:500}
+.rail .dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);margin-right:.5rem}
+.rail .dot.live{background:none;border:2px solid var(--accent)}
+.body h3{font-size:clamp(1.5rem,3vw,2.1rem);font-stretch:108%;letter-spacing:-.01em}
+.sub{margin-top:.35rem;color:var(--muted);font-size:.95rem}
+.body>p.sum{margin-top:1rem;max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.5rem}
+.paper-bench{margin-top:1.5rem;padding:1.1rem 1.25rem;border-left:3px solid var(--copper);background:var(--panel);max-width:62ch}
+.paper-bench h4{font-size:1rem;margin-bottom:.35rem}
+details{margin-top:1.5rem;border-top:1px solid var(--rule)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;cursor:pointer;font-weight:600;list-style:none;max-width:62ch}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:.55rem;height:.55rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg)}
+details>div{max-width:62ch;padding-bottom:.5rem}
+details h4{margin:1.1rem 0 .25rem;font-size:1rem}
+details p{color:var(--muted)}
+code{font:.82em var(--mono);color:var(--ink);background:var(--panel);padding:.1em .35em;border-radius:2px}
+
+/* lists */
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.chips li{position:relative;padding-left:.9rem}
+.chips li::before{content:"";position:absolute;left:0;top:.7em;width:.3rem;height:.3rem;background:var(--accent)}
+.row h3.cat{font-size:1.05rem}
+.honor p{font-weight:600;font-size:1.15rem;line-height:1.35}
+.honor span{color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact a.mail{display:inline-block;margin-top:1rem;font-size:clamp(1.4rem,4.2vw,2.6rem);font-stretch:112%;font-weight:700;letter-spacing:-.01em;text-decoration-thickness:2px;text-decoration-color:var(--accent);word-break:break-word}
+.contact p{max-width:52ch;margin-top:.75rem;color:var(--muted)}
+footer{margin-top:5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.875rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="top">
+  <div class="wrap">
+    <span class="status">Open to Summer 2027 hardware and embedded internships</span>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#stack">Stack</a><a href="#experience">Experience</a><a href="#honors">Honors</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h1 id="top">Sarthak<br>Mehrishi</h1>
+        <p class="tag">Electrical engineering undergraduate. Embedded systems and low power hardware.</p>
+        <p class="lede">I build low power wireless hardware, embedded telemetry rigs and gate level processor architectures, where textbook equations meet real world constraints.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://drive.google.com/file/d/1-ZTPw0y8RYJ42bv0OixSuxew-D9PBBh-/view" target="_blank" rel="noopener noreferrer">View resume (PDF)</a>
+          <button class="btn" type="button" id="copyEmailBtn" aria-live="polite">Copy email address</button>
+          <a href="https://github.com/mehrishisarthak" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/sarthak-mehrishi-58128a2b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <dl class="facts">
+        <dt>University</dt><dd>NIT Agartala</dd>
+        <dt>Degree</dt><dd>B.Tech Electrical Engineering</dd>
+        <dt>Graduating</dt><dd>May 2028</dd>
+        <dt>CGPA</dt><dd>7.97 out of 10</dd>
+        <dt>Focus</dt><dd>Embedded systems, low power wireless, digital architecture</dd>
+      </dl>
+    </div>
+
+    <figure class="trace" style="margin-inline:0;margin-bottom:0">
+      <svg viewBox="0 0 1200 190" preserveAspectRatio="none" role="img" aria-label="Illustrated current draw over time: a flat sleep line, a short wake with a radio burst, then sleep again, repeated.">
+        <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="1200" y1="0" y2="0">
+          <stop offset=".25" stop-color="var(--muted)"/><stop offset=".25" stop-color="var(--copper)"/>
+          <stop offset=".392" stop-color="var(--copper)"/><stop offset=".392" stop-color="var(--muted)"/>
+          <stop offset=".7" stop-color="var(--muted)"/><stop offset=".7" stop-color="var(--copper)"/>
+          <stop offset=".783" stop-color="var(--copper)"/><stop offset=".783" stop-color="var(--muted)"/>
+        </linearGradient></defs>
+        <line class="base" x1="0" y1="182" x2="1200" y2="182"/>
+        <path class="line" pathLength="1" stroke="url(#g)" d="M0 150H300V96H360L366 40 372 96 378 40 384 96 390 40 396 96 402 40 408 96 414 40 420 96 426 40 432 96 438 40 444 96 450 40 456 96 462 40 468 96 470 150H840V96H880L886 40 892 96 898 40 904 96 910 40 916 96 922 40 928 96 934 40 940 150H1200"/>
+      </svg>
+      <ul>
+        <li><strong>Deep sleep</strong>Only a photodiode and a nanopower comparator stay awake.</li>
+        <li><strong>Optical wake</strong>A valid optical signal brings the nRF54L15 out of sleep.</li>
+        <li><strong>Burst, then sleep</strong>Connectionless Bluetooth 5.4 PAwR sends the command.</li>
+      </ul>
+      <figcaption class="note">The duty cycle the Attention as Address wake path is designed around. An illustration, not a measurement.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Hardware and research</h2>
+
+    <article class="row">
+      <div class="rail"><dl>
+        <dt>Status</dt><dd><span class="dot live"></span>Ongoing research</dd>
+        <dt>Period</dt><dd>Dec 2026 to Present</dd>
+        <dt>Supervisor</dt><dd>Dr. Karuna Kiran, NIT Agartala</dd>
+      </dl></div>
+      <div class="body">
+        <h3>Attention as Address</h3>
+        <p class="sub">Gaze directed wearable and object beacon system</p>
+        <p class="sum">A capability agnostic, zero knowledge wearable and beacon architecture across a four plane pipeline (Look, Gesture, Act, Confirm), enabling runtime capability borrowing without apps, drivers or pairing.</p>
+        <p class="sub mono">Nordic nRF54L15, Bluetooth 5.4 PAwR, optical IR front end, 6 axis IMU, Embedded C</p>
+        <details>
+          <summary>Read the engineering teardown</summary>
+          <div>
+            <h4>Architecture</h4>
+            <p>Four plane pipeline (Look, Gesture, Act, Confirm) pairing an optical wake receiver with connectionless Bluetooth 5.4 PAwR and on chip secure element command signing.</p>
+            <h4>Analog front end design</h4>
+            <p>Always on bare photodiode with AC coupled modulation, optical band pass filtering, and a nanopower comparator to hold the Nordic nRF54L15 in deep sleep until valid optical wake, validated against a VS1838B benchtop debug reference.</p>
+            <h4>False trigger suppression and verification</h4>
+            <p>6 axis IMU gestural consent suppresses accidental gaze triggers. A structured four phase bench and user evaluation plan profiles latency, selection accuracy, and sleep versus active current.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="rail"><dl>
+        <dt>Status</dt><dd><span class="dot"></span>8 of 9 core modules passing</dd>
+        <dt>Period</dt><dd>Dec 2026 to Present</dd>
+      </dl>
+      <div class="links"><a href="https://github.com/mehrishisarthak/digital_8085" target="_blank" rel="noopener noreferrer">Source on GitHub</a></div></div>
+      <div class="body">
+        <h3>Intel 8085 Gate Level Microprocessor</h3>
+        <p class="sub">Modular 8 bit CPU built from discrete logic gates</p>
+        <p class="sum">A ground up gate level Intel 8085 datapath built in Digital, with netlist audits and automated testcase verification suites, targeting a custom assembler and a minimal OS execution environment.</p>
+        <p class="sub mono">Digital (H. Neemann), digital logic, computer architecture, automated verification</p>
+        <details>
+          <summary>Read the engineering teardown</summary>
+          <div>
+            <h4>Verified subsystems (8 of 9 passing)</h4>
+            <p><code>reg8.dig</code>, <code>reg_file.dig</code> (B, C, D, E, H, L, W, Z with 16 bit pair selection), <code>pc16.dig</code>, <code>sp16.dig</code>, <code>alu8.dig</code> (arithmetic, logic, rotates, S/Z/AC/P/CY flags), <code>flags.dig</code> (dedicated BUS_IN path for interrupt safe PUSH/POP PSW), <code>clock.dig</code> (glitch free HLT gating) and <code>bus_dec.dig</code>.</p>
+            <h4>Active debugging</h4>
+            <p>Resolving edge case timing on <code>mem_sys.dig</code> across ROM, RAM, ALE address latching and the multiplexed AD0 to AD7 bus, before advancing to the instruction decoder and control unit.</p>
+            <h4>Verification workflow</h4>
+            <p>Embedded Digital testcase suites, runnable from the GUI or as headless Java CLI regression scripts.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="rail"><dl>
+        <dt>Recognition</dt><dd><span class="dot"></span>Top 18 nationally, INR 25,000 grant</dd>
+        <dt>Event</dt><dd>RGIC 2026, RSPCB and MNIT Jaipur</dd>
+        <dt>Role</dt><dd>Lead System Architect</dd>
+      </dl>
+      <div class="links">
+        <a href="https://github.com/mehrishisarthak/kaizen" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        <a href="https://drive.google.com/file/d/1BThSvHmnzS43okPqsfBXg6f81qygmqEb/view?usp=sharing" target="_blank" rel="noopener noreferrer">Project brochure</a>
+      </div></div>
+      <div class="body">
+        <h3>Kaizen: Waste to Electricity Generator System</h3>
+        <p class="sub">ESP32 real time telemetry and thermoelectric harvesting rig</p>
+        <p class="sum">A reactor waste heat harvesting and instrumentation system combining a 4 series, 3 parallel Peltier array with an ESP32 telemetry pipeline that delivers live voltage and thermal data under 200 ms latency.</p>
+        <div class="paper-bench">
+          <h4>Paper versus bench</h4>
+          <p>On paper the recovery model checked out, yet bench testing revealed 98 percent of captured energy was lost without active cold side cooling, whose parasitic power draw exceeded generation output. That failure reshaped how I design around thermal budgets, sensor noise and efficiency tradeoffs.</p>
+        </div>
+        <p class="sub mono" style="margin-top:1.25rem">ESP32, Embedded C++, 4S3P Peltier TEG array, Firebase, WiFi provisioning</p>
+        <details>
+          <summary>Read the engineering teardown</summary>
+          <div>
+            <h4>Hardware and instrumentation</h4>
+            <p>4S3P thermoelectric generator (TEG) array coupled to an ESP32 data acquisition node, with secure SoftAP token based WiFi provisioning and Firebase live and historical yield logging under 200 ms latency.</p>
+            <h4>Recognition</h4>
+            <p>Certificate of Excellence (Top 18 nationally) and an INR 25,000 prototyping grant at RGIC 2026 (RSPCB and MNIT Jaipur).</p>
+          </div>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Technical stack</h2>
+    <div class="row"><h3 class="cat">Embedded and wireless</h3><ul class="chips"><li>Nordic nRF54L15</li><li>ESP32 (ESP IDF, Arduino IDE)</li><li>Bluetooth 5.4 (PAwR)</li><li>Embedded C/C++</li><li>UART/Serial</li><li>WiFi provisioning</li><li>Low power interrupt firmware</li><li>Real time telemetry</li></ul></div>
+    <div class="row"><h3 class="cat">Electronics and validation</h3><ul class="chips"><li>Optical IR front end (photodiode, nanopower comparator)</li><li>6 axis IMU</li><li>Sensor interfacing</li><li>Data acquisition</li><li>Thermoelectric (TEG) arrays</li><li>Voltage and thermal monitoring</li><li>Logic analyser</li><li>Hardware troubleshooting</li></ul></div>
+    <div class="row"><h3 class="cat">Simulation and architecture</h3><ul class="chips"><li>Digital (H. Neemann)</li><li>Logisim</li><li>MATLAB</li><li>Simulink</li><li>Proteus (ISIS)</li><li>Hardware cryptography and secure elements</li><li>8085/8086 architecture</li></ul></div>
+    <div class="row"><h3 class="cat">Software and products</h3><ul class="chips"><li>C</li><li>C++</li><li>Dart</li><li>Flutter</li><li>Java</li><li>Kotlin</li><li>JavaScript</li><li>Firebase</li><li>SQLite</li></ul></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience and leadership</h2>
+    <div class="row"><div class="rail">Aug 2026 to Present</div><div class="body"><h3 style="font-size:1.3rem">General Secretary, Hostel Affairs</h3><p class="sub">Aryabhatta Hostel, NIT Agartala</p><p class="sum">Lead 50+ student officials across block captains, maintenance and mess committees, managing daily operations and infrastructure escalation for 1,700+ residents.</p></div></div>
+    <div class="row"><div class="rail">Jan 2026 to May 2026</div><div class="body"><h3 style="font-size:1.3rem">Marketing Lead</h3><p class="sub"><a href="https://calsci.io" target="_blank" rel="noopener noreferrer">CalSci</a></p><p class="sum">Led marketing and acquired 150+ early adopters for India's first open source programmable scientific calculator. Also worked on the product UI, including reusable SciFrame components that let people build custom apps without low level firmware coding.</p></div></div>
+    <div class="row"><div class="rail">Aug 2025 to Dec 2025</div><div class="body"><h3 style="font-size:1.3rem">Marketing Lead</h3><p class="sub"><a href="https://www.linkedin.com/company/websonix/posts/" target="_blank" rel="noopener noreferrer">Tuneix</a></p><p class="sum">Drove 500+ organic application downloads at NIT Agartala through a zero budget campus campaign.</p></div></div>
+    <div class="row"><div class="rail">Campus roles</div><div class="body"><p class="sum" style="margin-top:0"><strong>PR Executive, E-Cell NIT Agartala.</strong> Secured INR 25,000+ in event sponsorships.</p><p class="sum"><strong>Asst. Director of Production, Aaveg Dramatics Society.</strong> Production logistics, scripting and cinematography.</p></div></div>
+  </div>
+</section>
+
+<section id="honors">
+  <div class="wrap">
+    <h2>Honors and milestones</h2>
+    <div class="row honor"><div class="rail">RGIC 2026, RSPCB and MNIT Jaipur</div><p>Top 18 nationally and INR 25,000 prototyping grant</p></div>
+    <div class="row honor"><div class="rail">Startup Mahakumbh 2026</div><p>Winner <span>Offered INR 5 lakh funding</span></p></div>
+    <div class="row honor"><div class="rail">NIT Agartala</div><p>Winner, Arjuna Hackathon and E-Cell Ideathon 2024</p></div>
+    <div class="row honor"><div class="rail">Alcheringa, IIT Guwahati</div><p>Best Actor</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I am looking for Summer 2027 hardware and embedded internships. Email is the quickest way to reach me.</p>
+    <a class="mail" href="mailto:mehrishisarthak@gmail.com">mehrishisarthak@gmail.com</a>
+    <footer>Sarthak Mehrishi, NIT Agartala</footer>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyEmailBtn'),email='mehrishisarthak@gmail.com',t;
+  function done(){btn.textContent='Copied to clipboard';clearTimeout(t);t=setTimeout(function(){btn.textContent='Copy email address'},2200)}
+  function fallback(){var a=document.createElement('textarea');a.value=email;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,fallback)}else{fallback()}
+  });
+  var links=document.querySelectorAll('.top nav a'),secs=document.querySelectorAll('main section[id]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.setAttribute('aria-current',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
